@@ -1,0 +1,30 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: macos-latest
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Package app
+        run: |
+          CODEXPEEK_VERSION="${GITHUB_REF_NAME#v}" ./Scripts/package-release.sh
+
+      - name: Create GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "${GITHUB_REF_NAME}" \
+            .build/release/CodexPeek.app.zip \
+            --title "CodexPeek ${GITHUB_REF_NAME}" \
+            --notes "Download CodexPeek.app.zip, unzip it, and open CodexPeek.app. The app is unsigned, so macOS may require right-click > Open on first launch."

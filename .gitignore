@@ -1,0 +1,7 @@
+.build/
+.build-manual/
+.DS_Store
+.codex-cache/
+.codex-clang-cache/
+.codex-home/
+.swiftpm-cache/
