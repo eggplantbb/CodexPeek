@@ -3,19 +3,6 @@
 </p>
 
 <h1 align="center">CodexPeek</h1>
-
-<p align="center">
-  <strong>A tiny macOS menu bar for checking Codex usage without breaking focus.</strong>
-</p>
-
-<p align="center">
-  Built for people who want one quick answer while coding: how much is left, and when does it reset?
-</p>
-
-<p align="center">
-  <img src="docs/assets/codexpeek-menubar.png" width="220" alt="CodexPeek menu bar item showing remaining usage and reset time">
-</p>
-
 ## What It Shows
 
 CodexPeek lives in the macOS menu bar and keeps the most useful numbers close:
